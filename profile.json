@@ -13,15 +13,15 @@
   "toolbox": [
     {
       "label": "Data & Querying",
-      "items": "SQL (SQLite, PostgreSQL), Python (pandas, NumPy), R"
+      "items": "SQL (SQLite, PostgreSQL, MSSQL), Python (pandas, NumPy), R"
     },
     {
       "label": "Analysis & Visualization",
-      "items": "Exploratory Data Analysis (EDA), Statistical Modeling, Data Cleaning, ggplot2, Matplotlib"
+      "items": "Exploratory Data Analysis (EDA), Statistical Modeling, Data Cleaning, Chart.js, ggplot2, Matplotlib"
     },
     {
       "label": "Workflow & Tools",
-      "items": "Git, GitHub Actions, VS Code, Jupyter Notebook, Linux Terminal"
+      "items": "Git, GitHub Actions, Docker, Vim, VS Code, Jupyter Notebook, Linux Terminal"
     }
   ],
   "projects": [
@@ -30,9 +30,15 @@
       "description": "Relational database querying, schema design, views, and optimization exercises in SQLite."
     },
     {
-      "name": "Data Analytics Portfolio",
-      "description": "End-to-end exploratory data analysis and statistical reporting workflows built with Python, SQL, and R."
+      "name": "Automated Terminal GitHub Profile",
+      "repository": "bugracangl",
+      "description": "Self-updating SVG profile card and ASCII portrait renderer built with Python, Pillow, and GitHub Actions."
     }
   ],
-  "interests": "Video games (Resident Evil, Silent Hill), retro terminal aesthetics, and learning Russian."
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/bu%C4%9Fra-can-g%C3%BC%C3%A7l%C3%BC/",
+    "kaggle": "https://www.kaggle.com/buracangl",
+    "discord": "hiperboru"
+  },
+  "interests": "Video games (Resident Evil, Silent Hill) and learning Russian."
 }
