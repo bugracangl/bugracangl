@@ -1,0 +1,38 @@
+{
+  "login": "bugracangl",
+  "name": "Buğra Can Güçlü",
+  "bio": "A MIS student who loves data science.\r\n",
+  "blog": "",
+  "avatar_url": "https://avatars.githubusercontent.com/u/220281253?v=4",
+  "created_at": "2025-07-11T01:12:58Z",
+  "account_age_days": 507,
+  "followers": 16,
+  "following": 5,
+  "public_repos": 2,
+  "owned_stars": 0,
+  "owned_forks": 0,
+  "languages": {
+    "Python": 2
+  },
+  "recent_projects": [
+    {
+      "name": "bugracangl",
+      "url": "https://github.com/bugracangl/bugracangl",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-11-30T02:42:57Z"
+    },
+    {
+      "name": "cohort-funnel-sql",
+      "url": "https://github.com/bugracangl/cohort-funnel-sql",
+      "description": "Python + SQLite ile kohort tutundurma ve dönüşüm huni analizi — Sentetik veri, SVG grafikler, Power BI entegrasyonu",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-11-29T23:55:51Z"
+    }
+  ],
+  "fetched_at": "2026-11-30T02:43:10Z"
+}
