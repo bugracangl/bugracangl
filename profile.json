@@ -1,15 +1,15 @@
 {
   "username": "bugracangl",
   "name": "Buğra Can Güçlü",
-  "role": "Data Analyst / Data Science",
-  "focus": "Data Science / Data Analytics",
-  "stack": "Python / SQL / R",
-  "now": "CS50 SQL / Building data projects",
-  "prompt": "$ SELECT * FROM data;_",
+  "role": "Data Analyst / Data Scientist",
+  "focus": "Statistical & Mathematical Data Analysis",
+  "stack": "Python / SQL / R / JS / TS",
+  "now": "CS50 SQL Course / Building data projects",
+  "prompt": "$ make clean && make features && make fit_",
   "tagline": "Grounded in data. Queries, analysis, and reproducible insights.",
   "utc_offset": 3,
-  "introduction": "I am a Data Science and Data Analytics enthusiast focused on relational databases, statistical analysis, and turning raw datasets into clear, actionable insights using Python, SQL, and R.",
-  "education": "Currently studying at Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
+  "introduction": "Focused on statistical and mathematical data analysis, relational databases, and reproducible workflows. Building analytical pipelines and data-driven tools with Python, SQL, R, JavaScript, and TypeScript in a Linux-first environment.",
+  "education": "Currently studying at Istanbul Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
   "toolbox": [
     {
       "label": "Data & Querying",
