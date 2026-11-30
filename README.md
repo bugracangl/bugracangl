@@ -16,7 +16,7 @@
 
 I am a Data Science and Data Analytics enthusiast focused on relational databases, statistical analysis, and turning raw datasets into clear, actionable insights using Python, SQL, and R.
 
-> Currently studying at Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.
+> Currently studying at Istanbul Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.
 
 ### `>_` tech_stack
 
