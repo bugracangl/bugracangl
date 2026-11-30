@@ -13,7 +13,7 @@
   "toolbox": [
     {
       "label": "Data & Querying",
-      "items": "SQL (SQLite, PostgreSQL, MSSQL), Python (pandas, NumPy), R"
+      "items": "SQL (SQLite, PostgreSQL, MySQL), Python (pandas, NumPy), R"
     },
     {
       "label": "Analysis & Visualization",
@@ -40,5 +40,5 @@
     "kaggle": "https://www.kaggle.com/buracangl",
     "discord": "hiperboru"
   },
-  "interests": "Video games (Resident Evil, Silent Hill) and learning Russian."
+  "interests": "Video games (Resident Evil, Silent Hill, Final Fantasy, Dead Cells, Metal Gear Solid, Fortnite, etc.) and learning Russian."
 }
