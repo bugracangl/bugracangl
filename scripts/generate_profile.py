@@ -74,17 +74,93 @@ def make_portrait(url: str) -> dict:
 def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = False) -> str:
     palette = THEMES[mode]
     width, height = (640, 1132) if mobile else (1120, 670)
+    cx, cy = width // 2, height // 2
     rows = portrait["rows"]
+
+    css = (
+        'text {font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;}'
+        + ''.join(f'.p{i}{{fill:{color};}}' for i, color in enumerate(portrait["colors"]))
+        + f'''
+        @keyframes crtPowerOn {{
+          0% {{ transform: scale(0.015, 0.005); opacity: 0.25; filter: brightness(2.6); }}
+          22% {{ transform: scale(1, 0.005); opacity: 1; filter: brightness(2.4); }}
+          58% {{ transform: scale(1, 1.018); opacity: 1; filter: brightness(1.25); }}
+          76% {{ transform: scale(1, 0.994); opacity: 1; filter: brightness(1.05); }}
+          100% {{ transform: scale(1, 1); opacity: 1; filter: brightness(1); }}
+        }}
+        @keyframes crtBootFlash {{
+          0% {{ opacity: 0.95; transform: scale(0.02, 0.006); }}
+          22% {{ opacity: 0.95; transform: scale(1, 0.006); }}
+          55% {{ opacity: 0.30; transform: scale(1, 1); }}
+          100% {{ opacity: 0; transform: scale(1, 1); }}
+        }}
+        @keyframes crtBootSweep {{
+          0% {{ transform: translateY(0px); opacity: 0; }}
+          22% {{ transform: translateY(0px); opacity: 0.85; }}
+          85% {{ transform: translateY({height}px); opacity: 0.25; }}
+          100% {{ transform: translateY({height}px); opacity: 0; }}
+        }}
+        @keyframes crtRoll {{
+          0% {{ transform: translateY(-160px); }}
+          100% {{ transform: translateY({height + 160}px); }}
+        }}
+        @keyframes cursorBlink {{
+          0%, 49% {{ opacity: 1; }}
+          50%, 100% {{ opacity: 0; }}
+        }}
+        .crt-boot {{
+          transform-origin: {cx}px {cy}px;
+          animation: crtPowerOn 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+        }}
+        .crt-flash {{
+          transform-origin: {cx}px {cy}px;
+          animation: crtBootFlash 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+        }}
+        .crt-boot-sweep {{
+          animation: crtBootSweep 1.15s ease-out 1 forwards;
+        }}
+        .crt-roll {{
+          animation: crtRoll 8s linear infinite;
+        }}
+        .cursor {{
+          animation: cursorBlink 1.1s step-end infinite;
+        }}
+        @media (prefers-reduced-motion: reduce) {{
+          .crt-boot, .crt-flash, .crt-boot-sweep, .crt-roll, .cursor {{
+            animation: none !important;
+          }}
+          .crt-flash, .crt-boot-sweep {{ opacity: 0 !important; }}
+        }}
+        '''
+    )
+
     fragments = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(config["name"])}: terminal-style GitHub profile</title>',
         '<desc id="desc">ASCII portrait, personal introduction and public GitHub statistics.</desc>',
-        '<style>text {font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;}'
-        + ''.join(f'.p{i}{{fill:{color};}}' for i, color in enumerate(portrait["colors"])) + '</style>',
-        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="{palette["bg"]}" stroke="{palette["border"]}"/>',
-        f'<path d="M17 1H{width-17}Q{width-1} 1 {width-1} 17V57H1V17Q1 1 17 1Z" fill="{palette["header"]}"/>',
-        f'<path d="M1 57H{width-1}" stroke="{palette["border"]}"/>',
+        f'<style>{css}</style>',
+        '<defs>',
+        f'  <clipPath id="card-clip"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16"/></clipPath>',
+        '  <pattern id="crt-scanlines" width="4" height="3" patternUnits="userSpaceOnUse">'
+        '    <rect width="4" height="1" fill="#000000" fill-opacity="0.22"/>'
+        '  </pattern>',
+        '  <linearGradient id="crt-roll-grad" x1="0" y1="0" x2="0" y2="1">'
+        f'    <stop offset="0%" stop-color="{palette["accent"]}" stop-opacity="0"/>'
+        f'    <stop offset="50%" stop-color="{palette["accent"]}" stop-opacity="0.055"/>'
+        f'    <stop offset="100%" stop-color="{palette["accent"]}" stop-opacity="0"/>'
+        '  </linearGradient>',
+        '  <radialGradient id="crt-vignette" cx="50%" cy="50%" r="72%">'
+        '    <stop offset="65%" stop-color="#000000" stop-opacity="0"/>'
+        '    <stop offset="100%" stop-color="#04090b" stop-opacity="0.40"/>'
+        '  </radialGradient>',
+        '</defs>',
+        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="#040a0c"/>',
+        '<g clip-path="url(#card-clip)">',
+        '  <g class="crt-boot">',
+        f'    <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="{palette["bg"]}"/>',
+        f'    <path d="M17 1H{width-17}Q{width-1} 1 {width-1} 17V57H1V17Q1 1 17 1Z" fill="{palette["header"]}"/>',
+        f'    <path d="M1 57H{width-1}" stroke="{palette["border"]}"/>',
     ]
 
     def text(x: float, y: float, content: object, size: float = 15, color: str = "text", bold: bool = False, anchor: str = "start") -> None:
@@ -150,7 +226,16 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         formatted = f"{value:,}" if isinstance(value, int) else value
         text(x, y, formatted, 27, "accent", True)
         text(x, y + 21, label, 10, "muted")
-    text(column_x, stats_y + 193, config.get("prompt", "$ keep building_"), 15, "blue")
+
+    prompt_str = str(config.get("prompt", "$ keep building_"))
+    if prompt_str.endswith("_"):
+        fragments.append(
+            f'<text x="{column_x}" y="{stats_y + 193}" font-size="15" fill="{palette["blue"]}">'
+            f'{escape(prompt_str[:-1])}<tspan class="cursor">_</tspan></text>'
+        )
+    else:
+        text(column_x, stats_y + 193, prompt_str, 15, "blue")
+
     footer_y = height - 78
     fragments.append(f'<path d="M28 {footer_y}H{width-28}" stroke="{palette["border"]}"/>')
     text(32, footer_y + 30, shorten(config["tagline"], 68 if not mobile else 55), 12, "muted")
@@ -159,7 +244,18 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
     refreshed = fetched_at.astimezone(timezone(timedelta(hours=offset))).strftime(f"%Y-%m-%d %H:%M UTC+{offset}")
     text(32, footer_y + 54, "PUBLIC DATA / DAILY REFRESH", 9, "muted")
     text(width - 32, footer_y + 54, "UPDATED " + refreshed, 9, "muted", anchor="end")
-    fragments.append("</svg>\n")
+
+    fragments += [
+        '  </g>',
+        f'  <rect class="crt-flash" x="1" y="1" width="{width-2}" height="{height-2}" fill="{palette["accent"]}"/>',
+        f'  <rect class="crt-boot-sweep" x="0" y="0" width="{width}" height="4" fill="{palette["text"]}"/>',
+        f'  <rect class="crt-roll" x="0" y="0" width="{width}" height="140" fill="url(#crt-roll-grad)"/>',
+        f'  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#crt-scanlines)"/>',
+        f'  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#crt-vignette)"/>',
+        '</g>',
+        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="none" stroke="{palette["border"]}"/>',
+        '</svg>\n',
+    ]
     return "\n".join(fragments)
 
 
@@ -205,7 +301,7 @@ def make_readme(config: dict, stats: dict) -> str:
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
         '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '  <img src="https://img.shields.io/badge/SQLite-0b1619?style=for-the-badge&logo=sqlite&logoColor=2ce6d0" alt="SQLite">',
-        '  <img src="https://img.shields.io/badge/MSSQL-0b1619?style=for-the-badge&logo=microsoftsqlserver&logoColor=5ce1e6" alt="MSSQL">',
+        '  <img src="https://img.shields.io/badge/MySQL-0b1619?style=for-the-badge&logo=mysql&logoColor=5ce1e6" alt="MySQL">',
         '  <img src="https://img.shields.io/badge/R-0b1619?style=for-the-badge&logo=r&logoColor=2ce6d0" alt="R">',
         '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=5ce1e6" alt="Pandas">',
         '  <img src="https://img.shields.io/badge/NumPy-0b1619?style=for-the-badge&logo=numpy&logoColor=2ce6d0" alt="NumPy">',
