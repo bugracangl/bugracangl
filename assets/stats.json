@@ -6,7 +6,7 @@
   "avatar_url": "https://avatars.githubusercontent.com/u/220281253?v=4",
   "created_at": "2025-07-11T01:12:58Z",
   "account_age_days": 507,
-  "followers": 16,
+  "followers": 15,
   "following": 5,
   "public_repos": 2,
   "owned_stars": 0,
@@ -22,17 +22,17 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-11-30T02:43:12Z"
+      "pushed_at": "2026-11-30T16:23:11Z"
     },
     {
       "name": "cohort-funnel-sql",
       "url": "https://github.com/bugracangl/cohort-funnel-sql",
-      "description": "Python + SQLite ile kohort tutundurma ve dönüşüm huni analizi — Sentetik veri, SVG grafikler, Power BI entegrasyonu",
+      "description": "Python + SQLite ile kohort tutundurma ve dönüşüm huni analizi — Sentetik veri ve Görselleştirilmiş grafikler",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "pushed_at": "2026-11-29T23:55:51Z"
     }
   ],
-  "fetched_at": "2026-11-30T02:43:54Z"
+  "fetched_at": "2026-11-30T16:23:24Z"
 }
