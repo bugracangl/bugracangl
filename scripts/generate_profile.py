@@ -82,27 +82,27 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         + ''.join(f'.p{i}{{fill:{color};}}' for i, color in enumerate(portrait["colors"]))
         + f'''
         @keyframes crtPowerOn {{
-          0% {{ transform: scale(0.015, 0.005); opacity: 0.25; filter: brightness(2.6); }}
-          22% {{ transform: scale(1, 0.005); opacity: 1; filter: brightness(2.4); }}
-          58% {{ transform: scale(1, 1.018); opacity: 1; filter: brightness(1.25); }}
-          76% {{ transform: scale(1, 0.994); opacity: 1; filter: brightness(1.05); }}
-          100% {{ transform: scale(1, 1); opacity: 1; filter: brightness(1); }}
+          0%, 15% {{ transform: scale(0.02, 0.008); opacity: 0.4; }}
+          32% {{ transform: scale(1, 0.012); opacity: 1; }}
+          68% {{ transform: scale(1, 1.025); opacity: 1; }}
+          84% {{ transform: scale(1, 0.992); opacity: 1; }}
+          100% {{ transform: scale(1, 1); opacity: 1; }}
         }}
         @keyframes crtBootFlash {{
-          0% {{ opacity: 0.95; transform: scale(0.02, 0.006); }}
-          22% {{ opacity: 0.95; transform: scale(1, 0.006); }}
-          55% {{ opacity: 0.30; transform: scale(1, 1); }}
+          0%, 15% {{ opacity: 0.95; transform: scale(0.03, 0.01); }}
+          32% {{ opacity: 0.95; transform: scale(1, 0.012); }}
+          68% {{ opacity: 0.35; transform: scale(1, 1); }}
           100% {{ opacity: 0; transform: scale(1, 1); }}
         }}
         @keyframes crtBootSweep {{
-          0% {{ transform: translateY(0px); opacity: 0; }}
-          22% {{ transform: translateY(0px); opacity: 0.85; }}
-          85% {{ transform: translateY({height}px); opacity: 0.25; }}
+          0%, 28% {{ transform: translateY(0px); opacity: 0; }}
+          34% {{ transform: translateY(0px); opacity: 0.95; }}
+          90% {{ transform: translateY({height}px); opacity: 0.35; }}
           100% {{ transform: translateY({height}px); opacity: 0; }}
         }}
         @keyframes crtRoll {{
-          0% {{ transform: translateY(-160px); }}
-          100% {{ transform: translateY({height + 160}px); }}
+          0% {{ transform: translateY(-140px); }}
+          100% {{ transform: translateY({height + 140}px); }}
         }}
         @keyframes cursorBlink {{
           0%, 49% {{ opacity: 1; }}
@@ -110,26 +110,20 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         }}
         .crt-boot {{
           transform-origin: {cx}px {cy}px;
-          animation: crtPowerOn 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+          animation: crtPowerOn 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
         }}
         .crt-flash {{
           transform-origin: {cx}px {cy}px;
-          animation: crtBootFlash 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+          animation: crtBootFlash 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
         }}
         .crt-boot-sweep {{
-          animation: crtBootSweep 1.15s ease-out 1 forwards;
+          animation: crtBootSweep 1.65s ease-out 1 forwards;
         }}
         .crt-roll {{
-          animation: crtRoll 8s linear infinite;
+          animation: crtRoll 7s linear infinite;
         }}
         .cursor {{
           animation: cursorBlink 1.1s step-end infinite;
-        }}
-        @media (prefers-reduced-motion: reduce) {{
-          .crt-boot, .crt-flash, .crt-boot-sweep, .crt-roll, .cursor {{
-            animation: none !important;
-          }}
-          .crt-flash, .crt-boot-sweep {{ opacity: 0 !important; }}
         }}
         '''
     )
@@ -142,17 +136,18 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         f'<style>{css}</style>',
         '<defs>',
         f'  <clipPath id="card-clip"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16"/></clipPath>',
-        '  <pattern id="crt-scanlines" width="4" height="3" patternUnits="userSpaceOnUse">'
-        '    <rect width="4" height="1" fill="#000000" fill-opacity="0.22"/>'
+        '  <pattern id="crt-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">'
+        '    <rect x="0" y="0" width="4" height="2" fill="#000000" fill-opacity="0.34"/>'
+        f'    <rect x="0" y="2" width="4" height="1" fill="{palette["accent"]}" fill-opacity="0.045"/>'
         '  </pattern>',
         '  <linearGradient id="crt-roll-grad" x1="0" y1="0" x2="0" y2="1">'
         f'    <stop offset="0%" stop-color="{palette["accent"]}" stop-opacity="0"/>'
-        f'    <stop offset="50%" stop-color="{palette["accent"]}" stop-opacity="0.055"/>'
+        f'    <stop offset="50%" stop-color="{palette["accent"]}" stop-opacity="0.11"/>'
         f'    <stop offset="100%" stop-color="{palette["accent"]}" stop-opacity="0"/>'
         '  </linearGradient>',
         '  <radialGradient id="crt-vignette" cx="50%" cy="50%" r="72%">'
-        '    <stop offset="65%" stop-color="#000000" stop-opacity="0"/>'
-        '    <stop offset="100%" stop-color="#04090b" stop-opacity="0.40"/>'
+        '    <stop offset="62%" stop-color="#000000" stop-opacity="0"/>'
+        '    <stop offset="100%" stop-color="#04090b" stop-opacity="0.46"/>'
         '  </radialGradient>',
         '</defs>',
         f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="#040a0c"/>',
@@ -249,187 +244,7 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         '  </g>',
         f'  <rect class="crt-flash" x="1" y="1" width="{width-2}" height="{height-2}" fill="{palette["accent"]}"/>',
         f'  <rect class="crt-boot-sweep" x="0" y="0" width="{width}" height="4" fill="{palette["text"]}"/>',
-        f'  <rect class="crt-roll" x="0" y="0" width="{width}" height="140" fill="url(#crt-roll-grad)"/>',
+        f'  <rect class="crt-roll" x="0" y="0" width="{width}" height="120" fill="url(#crt-roll-grad)"/>',
         f'  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#crt-scanlines)"/>',
         f'  <rect x="0" y="0" width="{width}" height="{height}" fill="url(#crt-vignette)"/>',
         '</g>',
-        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="16" fill="none" stroke="{palette["border"]}"/>',
-        '</svg>\n',
-    ]
-    return "\n".join(fragments)
-
-
-def make_readme(config: dict, stats: dict) -> str:
-    login = config["username"]
-
-    def asset(name: str) -> str:
-        revision = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
-        return f"https://raw.githubusercontent.com/{login}/{login}/main/assets/{name}?v={revision}"
-
-    alt = (f'{config["name"]} | {config["role"]}. Public GitHub stats: '
-           f'{stats["public_repos"]} repositories, {stats["owned_stars"]} stars, '
-           f'{stats["followers"]} followers.')
-
-    lines = [
-        '<!-- Generated by scripts/generate_profile.py. Edit profile.json or make_readme() to customize. -->',
-        '<div align="center">',
-        '  <picture>',
-        f'    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="{asset("profile-mobile-dark.svg")}">',
-        f'    <source media="(max-width: 640px)" srcset="{asset("profile-mobile-light.svg")}">',
-        f'    <source media="(prefers-color-scheme: dark)" srcset="{asset("profile-dark.svg")}">',
-        f'    <img src="{asset("profile-light.svg")}" alt="{escape(alt, quote=True)}" width="1120">',
-        '  </picture>',
-        '  <br><br>',
-        '  <img src="https://img.shields.io/badge/ROLE-DATA_ANALYST_%2F_DATA_SCIENTIST-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
-        '  <img src="https://img.shields.io/badge/FOCUS-SQL_%E2%80%A2_PYTHON_%E2%80%A2_R-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
-        '</div>',
-        '',
-        f'### `>_` whoami — {config["name"]} (`@{login}`)',
-        '',
-        config["introduction"],
-        '',
-    ]
-
-    if config.get("education"):
-        lines += [f'> {config["education"]}', '']
-
-    lines += [
-        '### `>_` tech_stack',
-        '',
-        '**Data, Querying & Statistical Computing**  ',
-        '<p>',
-        '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
-        '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
-        '  <img src="https://img.shields.io/badge/SQLite-0b1619?style=for-the-badge&logo=sqlite&logoColor=2ce6d0" alt="SQLite">',
-        '  <img src="https://img.shields.io/badge/MySQL-0b1619?style=for-the-badge&logo=mysql&logoColor=5ce1e6" alt="MySQL">',
-        '  <img src="https://img.shields.io/badge/R-0b1619?style=for-the-badge&logo=r&logoColor=2ce6d0" alt="R">',
-        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=5ce1e6" alt="Pandas">',
-        '  <img src="https://img.shields.io/badge/NumPy-0b1619?style=for-the-badge&logo=numpy&logoColor=2ce6d0" alt="NumPy">',
-        '  <img src="https://img.shields.io/badge/Jupyter-0b1619?style=for-the-badge&logo=jupyter&logoColor=5ce1e6" alt="Jupyter">',
-        '</p>',
-        '',
-        '**Web, Visualization & Runtime**  ',
-        '<p>',
-        '  <img src="https://img.shields.io/badge/JavaScript-0b1619?style=for-the-badge&logo=javascript&logoColor=2ce6d0" alt="JavaScript">',
-        '  <img src="https://img.shields.io/badge/TypeScript-0b1619?style=for-the-badge&logo=typescript&logoColor=5ce1e6" alt="TypeScript">',
-        '  <img src="https://img.shields.io/badge/React-0b1619?style=for-the-badge&logo=react&logoColor=2ce6d0" alt="React">',
-        '  <img src="https://img.shields.io/badge/Node.js-0b1619?style=for-the-badge&logo=nodedotjs&logoColor=5ce1e6" alt="Node.js">',
-        '  <img src="https://img.shields.io/badge/Chart.js-0b1619?style=for-the-badge&logo=chartdotjs&logoColor=2ce6d0" alt="Chart.js">',
-        '  <img src="https://img.shields.io/badge/Tailwind_CSS-0b1619?style=for-the-badge&logo=tailwindcss&logoColor=5ce1e6" alt="Tailwind CSS">',
-        '</p>',
-        '',
-        '**System, Terminal & Workflow**  ',
-        '<p>',
-        '  <img src="https://img.shields.io/badge/Linux-0b1619?style=for-the-badge&logo=linux&logoColor=2ce6d0" alt="Linux">',
-        '  <img src="https://img.shields.io/badge/GNU_Bash-0b1619?style=for-the-badge&logo=gnubash&logoColor=5ce1e6" alt="GNU Bash">',
-        '  <img src="https://img.shields.io/badge/Docker-0b1619?style=for-the-badge&logo=docker&logoColor=2ce6d0" alt="Docker">',
-        '  <img src="https://img.shields.io/badge/Vim-0b1619?style=for-the-badge&logo=vim&logoColor=5ce1e6" alt="Vim">',
-        '  <img src="https://img.shields.io/badge/Git-0b1619?style=for-the-badge&logo=git&logoColor=2ce6d0" alt="Git">',
-        '  <img src="https://img.shields.io/badge/GitHub_Actions-0b1619?style=for-the-badge&logo=githubactions&logoColor=5ce1e6" alt="GitHub Actions">',
-        '</p>',
-        '',
-    ]
-
-    if config.get("projects"):
-        lines += [
-            '### `>_` projects_&_coursework',
-            '',
-            '| Project | Description |',
-            '| :--- | :--- |',
-        ]
-        for project in config["projects"]:
-            name = project["name"].replace("|", "\\|")
-            if project.get("repository"):
-                name = f'[{name}](https://github.com/{login}/{urllib.parse.quote(project["repository"])})'
-            desc = project["description"].replace("|", "\\|")
-            lines.append(f'| **{name}** | {desc} |')
-        lines.append('')
-
-    contact = config.get("contact", {})
-    if contact:
-        lines += [
-            '### `>_` connect',
-            '',
-            '<p>',
-        ]
-        if contact.get("linkedin"):
-            linkedin_svg = (
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
-                '<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14'
-                'm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37'
-                'h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75'
-                'M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69'
-                'c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'
-            )
-            linkedin_b64 = urllib.parse.quote(
-                base64.b64encode(linkedin_svg.encode("utf-8")).decode("ascii"), safe=""
-            )
-            lines.append(
-                f'  <a href="{escape(contact["linkedin"], quote=True)}">'
-                f'<img src="https://img.shields.io/badge/LinkedIn-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,{linkedin_b64}" alt="LinkedIn">'
-                f'</a>'
-            )
-        if contact.get("kaggle"):
-            lines.append(
-                f'  <a href="{escape(contact["kaggle"], quote=True)}">'
-                f'<img src="https://img.shields.io/badge/Kaggle-0b1619?style=for-the-badge&logo=kaggle&logoColor=5ce1e6" alt="Kaggle">'
-                f'</a>'
-            )
-        if contact.get("discord"):
-            discord_user = urllib.parse.quote(contact["discord"].replace("-", "--").replace("_", "__"))
-            lines.append(
-                f'  <img src="https://img.shields.io/badge/Discord_%7C_{discord_user}-0b1619?style=for-the-badge&logo=discord&logoColor=2ce6d0" alt="Discord: {escape(contact["discord"], quote=True)}">'
-            )
-        lines += [
-            '</p>',
-            '',
-        ]
-
-    if config.get("interests"):
-        lines += [
-            '---',
-            f'<sub>`// away_from_keyboard:` {escape(config["interests"])}</sub><br>',
-        ]
-    else:
-        lines.append('---')
-
-    lines += [
-        '<sub>`// system_status:` Stats cover owned public repositories. Uptime = GitHub account age. Refreshed daily via GitHub Actions.</sub>',
-        '',
-    ]
-    return "\n".join(lines)
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--offline", action="store_true", help="Render with the cached ASCII portrait")
-    args = parser.parse_args()
-    config = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-    stats = json.loads((ASSETS / "stats.json").read_text(encoding="utf-8"))
-    if stats["login"].lower() != config["username"].lower():
-        raise ValueError("Stats belong to a different GitHub account")
-    ASSETS.mkdir(exist_ok=True)
-    cache = ASSETS / "ascii-portrait.json"
-    portrait = None
-    if not args.offline:
-        try:
-            portrait = make_portrait(stats["avatar_url"])
-        except (OSError, ValueError, urllib.error.URLError) as error:
-            if not cache.exists():
-                raise
-            print(f"Avatar refresh unavailable; using existing portrait ({type(error).__name__}).")
-    if portrait is None:
-        portrait = json.loads(cache.read_text(encoding="utf-8"))
-    if portrait.get("version") != 2:
-        raise ValueError("Refresh the portrait once without --offline to build the detailed color cache")
-    cache.write_text(json.dumps(portrait, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    for mode in THEMES:
-        for mobile in (False, True):
-            name = f'profile-{"mobile-" if mobile else ""}{mode}.svg'
-            (ASSETS / name).write_text(render(config, stats, portrait, mode, mobile), encoding="utf-8")
-    (ROOT / "README.md").write_text(make_readme(config, stats), encoding="utf-8")
-    print("Generated desktop/mobile SVG cards for dark/light themes and README.md.")
-
-
-if __name__ == "__main__":
-    main()
