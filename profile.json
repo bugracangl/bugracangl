@@ -1,0 +1,38 @@
+{
+  "username": "bugracangl",
+  "name": "Buğra Can Güçlü",
+  "role": "Data Analyst / Data Science",
+  "focus": "Data Science / Data Analytics",
+  "stack": "Python / SQL / R",
+  "now": "CS50 SQL / Building data projects",
+  "prompt": "$ SELECT * FROM data;_",
+  "tagline": "Grounded in data. Queries, analysis, and reproducible insights.",
+  "utc_offset": 3,
+  "introduction": "I am a Data Science and Data Analytics enthusiast focused on relational databases, statistical analysis, and turning raw datasets into clear, actionable insights using Python, SQL, and R.",
+  "education": "Currently studying at Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
+  "toolbox": [
+    {
+      "label": "Data & Querying",
+      "items": "SQL (SQLite, PostgreSQL), Python (pandas, NumPy), R"
+    },
+    {
+      "label": "Analysis & Visualization",
+      "items": "Exploratory Data Analysis (EDA), Statistical Modeling, Data Cleaning, ggplot2, Matplotlib"
+    },
+    {
+      "label": "Workflow & Tools",
+      "items": "Git, GitHub Actions, VS Code, Jupyter Notebook, Linux Terminal"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Harvard CS50 SQL Solutions & Final Project",
+      "description": "Relational database querying, schema design, views, and optimization exercises in SQLite."
+    },
+    {
+      "name": "Data Analytics Portfolio",
+      "description": "End-to-end exploratory data analysis and statistical reporting workflows built with Python, SQL, and R."
+    }
+  ],
+  "interests": "Video games (Resident Evil, Silent Hill), retro terminal aesthetics, and learning Russian."
+}
