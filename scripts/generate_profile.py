@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -183,9 +184,8 @@ def make_readme(config: dict, stats: dict) -> str:
         f'    <img src="{asset("profile-light.svg")}" alt="{escape(alt, quote=True)}" width="1120">',
         '  </picture>',
         '  <br><br>',
-        '  <img src="https://img.shields.io/badge/ROLE-DATA_ANALYST_%2F_DATA_SCIENCE-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
+        '  <img src="https://img.shields.io/badge/ROLE-DATA_ANALYST_%2F_DATA_SCIENTIST-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
         '  <img src="https://img.shields.io/badge/FOCUS-SQL_%E2%80%A2_PYTHON_%E2%80%A2_R-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
-        '  <img src="https://img.shields.io/badge/CURRENTLY-HARVARD_CS50_SQL-0b1619?style=for-the-badge&labelColor=112227&color=22a699" alt="Currently">',
         '</div>',
         '',
         f'### `>_` whoami — {config["name"]} (`@{login}`)',
@@ -205,18 +205,31 @@ def make_readme(config: dict, stats: dict) -> str:
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
         '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '  <img src="https://img.shields.io/badge/SQLite-0b1619?style=for-the-badge&logo=sqlite&logoColor=2ce6d0" alt="SQLite">',
-        '  <img src="https://img.shields.io/badge/R-0b1619?style=for-the-badge&logo=r&logoColor=5ce1e6" alt="R">',
-        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=2ce6d0" alt="Pandas">',
-        '  <img src="https://img.shields.io/badge/NumPy-0b1619?style=for-the-badge&logo=numpy&logoColor=5ce1e6" alt="NumPy">',
-        '  <img src="https://img.shields.io/badge/Jupyter-0b1619?style=for-the-badge&logo=jupyter&logoColor=2ce6d0" alt="Jupyter">',
+        '  <img src="https://img.shields.io/badge/MSSQL-0b1619?style=for-the-badge&logo=microsoftsqlserver&logoColor=5ce1e6" alt="MSSQL">',
+        '  <img src="https://img.shields.io/badge/R-0b1619?style=for-the-badge&logo=r&logoColor=2ce6d0" alt="R">',
+        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=5ce1e6" alt="Pandas">',
+        '  <img src="https://img.shields.io/badge/NumPy-0b1619?style=for-the-badge&logo=numpy&logoColor=2ce6d0" alt="NumPy">',
+        '  <img src="https://img.shields.io/badge/Jupyter-0b1619?style=for-the-badge&logo=jupyter&logoColor=5ce1e6" alt="Jupyter">',
+        '</p>',
+        '',
+        '**Web, Visualization & Runtime**  ',
+        '<p>',
+        '  <img src="https://img.shields.io/badge/JavaScript-0b1619?style=for-the-badge&logo=javascript&logoColor=2ce6d0" alt="JavaScript">',
+        '  <img src="https://img.shields.io/badge/TypeScript-0b1619?style=for-the-badge&logo=typescript&logoColor=5ce1e6" alt="TypeScript">',
+        '  <img src="https://img.shields.io/badge/React-0b1619?style=for-the-badge&logo=react&logoColor=2ce6d0" alt="React">',
+        '  <img src="https://img.shields.io/badge/Node.js-0b1619?style=for-the-badge&logo=nodedotjs&logoColor=5ce1e6" alt="Node.js">',
+        '  <img src="https://img.shields.io/badge/Chart.js-0b1619?style=for-the-badge&logo=chartdotjs&logoColor=2ce6d0" alt="Chart.js">',
+        '  <img src="https://img.shields.io/badge/Tailwind_CSS-0b1619?style=for-the-badge&logo=tailwindcss&logoColor=5ce1e6" alt="Tailwind CSS">',
         '</p>',
         '',
         '**System, Terminal & Workflow**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Linux-0b1619?style=for-the-badge&logo=linux&logoColor=2ce6d0" alt="Linux">',
-        '  <img src="https://img.shields.io/badge/GNU_Bash-0b1619?style=for-the-badge&logo=gnubash&logoColor=2ce6d0" alt="GNU Bash">',
-        '  <img src="https://img.shields.io/badge/Git-0b1619?style=for-the-badge&logo=git&logoColor=5ce1e6" alt="Git">',
-        '  <img src="https://img.shields.io/badge/GitHub_Actions-0b1619?style=for-the-badge&logo=githubactions&logoColor=2ce6d0" alt="GitHub Actions">',
+        '  <img src="https://img.shields.io/badge/GNU_Bash-0b1619?style=for-the-badge&logo=gnubash&logoColor=5ce1e6" alt="GNU Bash">',
+        '  <img src="https://img.shields.io/badge/Docker-0b1619?style=for-the-badge&logo=docker&logoColor=2ce6d0" alt="Docker">',
+        '  <img src="https://img.shields.io/badge/Vim-0b1619?style=for-the-badge&logo=vim&logoColor=5ce1e6" alt="Vim">',
+        '  <img src="https://img.shields.io/badge/Git-0b1619?style=for-the-badge&logo=git&logoColor=2ce6d0" alt="Git">',
+        '  <img src="https://img.shields.io/badge/GitHub_Actions-0b1619?style=for-the-badge&logo=githubactions&logoColor=5ce1e6" alt="GitHub Actions">',
         '</p>',
         '',
     ]
@@ -235,6 +248,46 @@ def make_readme(config: dict, stats: dict) -> str:
             desc = project["description"].replace("|", "\\|")
             lines.append(f'| **{name}** | {desc} |')
         lines.append('')
+
+    contact = config.get("contact", {})
+    if contact:
+        lines += [
+            '### `>_` connect',
+            '',
+            '<p>',
+        ]
+        if contact.get("linkedin"):
+            linkedin_svg = (
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
+                '<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14'
+                'm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37'
+                'h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75'
+                'M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69'
+                'c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'
+            )
+            linkedin_b64 = urllib.parse.quote(
+                base64.b64encode(linkedin_svg.encode("utf-8")).decode("ascii"), safe=""
+            )
+            lines.append(
+                f'  <a href="{escape(contact["linkedin"], quote=True)}">'
+                f'<img src="https://img.shields.io/badge/LinkedIn-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,{linkedin_b64}" alt="LinkedIn">'
+                f'</a>'
+            )
+        if contact.get("kaggle"):
+            lines.append(
+                f'  <a href="{escape(contact["kaggle"], quote=True)}">'
+                f'<img src="https://img.shields.io/badge/Kaggle-0b1619?style=for-the-badge&logo=kaggle&logoColor=5ce1e6" alt="Kaggle">'
+                f'</a>'
+            )
+        if contact.get("discord"):
+            discord_user = urllib.parse.quote(contact["discord"].replace("-", "--").replace("_", "__"))
+            lines.append(
+                f'  <img src="https://img.shields.io/badge/Discord_%7C_{discord_user}-0b1619?style=for-the-badge&logo=discord&logoColor=2ce6d0" alt="Discord: {escape(contact["discord"], quote=True)}">'
+            )
+        lines += [
+            '</p>',
+            '',
+        ]
 
     if config.get("interests"):
         lines += [
