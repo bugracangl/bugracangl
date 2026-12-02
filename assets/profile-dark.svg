@@ -152,7 +152,7 @@
 <text x="420" y="242" font-size="14" fill="#5ce1e6" font-weight="700" text-anchor="start">Stack</text>
 <text x="503" y="242" font-size="14" fill="#e8fbfc" font-weight="400" text-anchor="start">Python / SQL / R / JS / TS</text>
 <text x="420" y="275" font-size="14" fill="#5ce1e6" font-weight="700" text-anchor="start">Uptime</text>
-<text x="503" y="275" font-size="14" fill="#e8fbfc" font-weight="400" text-anchor="start">508 days on GitHub</text>
+<text x="503" y="275" font-size="14" fill="#e8fbfc" font-weight="400" text-anchor="start">509 days on GitHub</text>
 <text x="420" y="308" font-size="14" fill="#5ce1e6" font-weight="700" text-anchor="start">Now</text>
 <text x="503" y="308" font-size="14" fill="#e8fbfc" font-weight="400" text-anchor="start">CS50 SQL Course / Building data projects</text>
 <text x="420" y="361" font-size="12" fill="#7eb3bc" font-weight="400" text-anchor="start">// PUBLIC GITHUB STATS</text>
@@ -172,7 +172,7 @@
 <path d="M28 592H1092" stroke="#1f424a"/>
 <text x="32" y="622" font-size="12" fill="#7eb3bc" font-weight="400" text-anchor="start">Grounded in data. Queries, analysis, and reproducible insights.</text>
 <text x="32" y="646" font-size="9" fill="#7eb3bc" font-weight="400" text-anchor="start">PUBLIC DATA / DAILY REFRESH</text>
-<text x="1088" y="646" font-size="9" fill="#7eb3bc" font-weight="400" text-anchor="end">UPDATED 2026-12-01 19:08 UTC+3</text>
+<text x="1088" y="646" font-size="9" fill="#7eb3bc" font-weight="400" text-anchor="end">UPDATED 2026-12-03 00:38 UTC+3</text>
   </g>
   <rect class="crt-flash" x="1" y="1" width="1118" height="668" fill="#2ce6d0"/>
   <rect class="crt-boot-sweep" x="0" y="0" width="1120" height="4" fill="#e8fbfc"/>
