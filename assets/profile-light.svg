@@ -146,15 +146,15 @@
 <text x="420" y="113" font-size="20" fill="#38f2dc" font-weight="700" text-anchor="start">bugracangl@github</text>
 <path d="M420 133H1084" stroke="#28525c"/>
 <text x="420" y="176" font-size="14" fill="#6be8ed" font-weight="700" text-anchor="start">Role</text>
-<text x="503" y="176" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Data Analyst / Data Scientist</text>
+<text x="503" y="176" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Data &amp; BI Analyst</text>
 <text x="420" y="209" font-size="14" fill="#6be8ed" font-weight="700" text-anchor="start">Focus</text>
-<text x="503" y="209" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Statistical &amp; Mathematical Data Analysis</text>
+<text x="503" y="209" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Data &amp; BI Analytics</text>
 <text x="420" y="242" font-size="14" fill="#6be8ed" font-weight="700" text-anchor="start">Stack</text>
-<text x="503" y="242" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Python / SQL / R / JS / TS</text>
+<text x="503" y="242" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">Python / SQL / C# / GDScript</text>
 <text x="420" y="275" font-size="14" fill="#6be8ed" font-weight="700" text-anchor="start">Uptime</text>
-<text x="503" y="275" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">512 days on GitHub</text>
+<text x="503" y="275" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">513 days on GitHub</text>
 <text x="420" y="308" font-size="14" fill="#6be8ed" font-weight="700" text-anchor="start">Now</text>
-<text x="503" y="308" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">CS50 SQL Course / Building data projects</text>
+<text x="503" y="308" font-size="14" fill="#f0fdfd" font-weight="400" text-anchor="start">CS50 SQL Course</text>
 <text x="420" y="361" font-size="12" fill="#8ec2cb" font-weight="400" text-anchor="start">// PUBLIC GITHUB STATS</text>
 <text x="420.0" y="408" font-size="27" fill="#38f2dc" font-weight="700" text-anchor="start">2</text>
 <text x="420.0" y="429" font-size="10" fill="#8ec2cb" font-weight="400" text-anchor="start">PUBLIC REPOS</text>
@@ -168,11 +168,11 @@
 <text x="641.3333333333334" y="497" font-size="10" fill="#8ec2cb" font-weight="400" text-anchor="start">FOLLOWING</text>
 <text x="862.6666666666667" y="476" font-size="27" fill="#38f2dc" font-weight="700" text-anchor="start">2025</text>
 <text x="862.6666666666667" y="497" font-size="10" fill="#8ec2cb" font-weight="400" text-anchor="start">JOINED GITHUB</text>
-<text x="420" y="554" font-size="15" fill="#6be8ed">$ make clean &amp;&amp; make features &amp;&amp; make fit<tspan class="cursor">_</tspan></text>
+<text x="420" y="554" font-size="15" fill="#6be8ed">$ python3 clean.py &amp;&amp; sqlite3 bi.db &lt; kpi.sql<tspan class="cursor">_</tspan></text>
 <path d="M28 592H1092" stroke="#28525c"/>
-<text x="32" y="622" font-size="12" fill="#8ec2cb" font-weight="400" text-anchor="start">Grounded in data. Queries, analysis, and reproducible insights.</text>
+<text x="32" y="622" font-size="12" fill="#8ec2cb" font-weight="400" text-anchor="start">Grounded in data. Queries, KPIs, and clean reporting pipelines.</text>
 <text x="32" y="646" font-size="9" fill="#8ec2cb" font-weight="400" text-anchor="start">PUBLIC DATA / DAILY REFRESH</text>
-<text x="1088" y="646" font-size="9" fill="#8ec2cb" font-weight="400" text-anchor="end">UPDATED 2026-12-05 10:49 UTC+3</text>
+<text x="1088" y="646" font-size="9" fill="#8ec2cb" font-weight="400" text-anchor="end">UPDATED 2026-12-06 06:29 UTC+3</text>
   </g>
   <rect class="crt-flash" x="1" y="1" width="1118" height="668" fill="#38f2dc"/>
   <rect class="crt-boot-sweep" x="0" y="0" width="1120" height="4" fill="#f0fdfd"/>
