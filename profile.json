@@ -5,7 +5,7 @@
   "focus": "Data & BI Analytics",
   "stack": "Python / SQL / C# / GDScript",
   "now": "CS50 SQL Course",
-  "prompt": "~/bugracangl $ _",
+  "prompt": "$ psql -U bugracangl -d bi_",
   "tagline": "Grounded in data. Queries, KPIs, and clean reporting pipelines.",
   "utc_offset": 3,
   "introduction": "Focused on data analysis, business intelligence, and relational databases. Building clean reporting workflows, SQL data models, and analytical pipelines with Python and SQL—while developing a 2D pixel-art game in Godot with my friend.",
