@@ -33,6 +33,11 @@ def shorten(value: object, length: int) -> str:
     return textwrap.shorten(value, width=length, placeholder="...") if len(value) > length else value
 
 
+def svg_logo(svg: str) -> str:
+    encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return "data:image/svg+xml;base64," + urllib.parse.quote(encoded, safe="")
+
+
 def make_portrait(url: str) -> dict:
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != "avatars.githubusercontent.com":
@@ -204,9 +209,9 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
     details = [
         ("Role", shorten(config["role"], 43)),
         ("Focus", shorten(config["focus"], 43)),
-        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "Python / SQL / R", 55)),
+        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "Python / SQL", 55)),
         ("Uptime", f'{stats["account_age_days"]:,} days on GitHub'),
-        ("Now", shorten(config.get("now", "Building data projects"), 43)),
+        ("Now", shorten(config.get("now", "Building BI & data projects"), 43)),
     ]
     for index, (label, value) in enumerate(details):
         y = title_y + 63 + index * 33
@@ -267,6 +272,30 @@ def make_readme(config: dict, stats: dict) -> str:
         revision = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
         return f"https://raw.githubusercontent.com/{login}/{login}/main/assets/{name}?v={revision}"
 
+    powerbi_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
+        '<rect x="3" y="13" width="4" height="8" rx="1"/>'
+        '<rect x="10" y="8" width="4" height="13" rx="1"/>'
+        '<rect x="17" y="3" width="4" height="18" rx="1"/></svg>'
+    )
+    excel_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
+        '<path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 4v3h5V7H4z'
+        'm7 0v3h9V7h-9zm-7 5v3h5v-3H4zm7 0v3h9v-3h-9zm-7 5v2h5v-2H4zm7 0v2h9v-2h-9z"/></svg>'
+    )
+    gdscript_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
+        '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z'
+        'm-4 15-4-4 4-4 1.4 1.4L8.8 13l2.6 2.6L10 17zm4 0-1.4-1.4 2.6-2.6-2.6-2.6L14 9l4 4-4 4z"/></svg>'
+    )
+    csharp_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
+        '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm-1.5 13.5c-2.2 0-3.8-1.5-3.8-3.5s1.6-3.5 3.8-3.5'
+        'c1.3 0 2.3.5 2.9 1.4l-1.5 1c-.3-.4-.8-.7-1.4-.7-1.2 0-2 .8-2 1.8s.8 1.8 2 1.8'
+        'c.6 0 1.1-.3 1.4-.7l1.5 1c-.6.9-1.6 1.4-2.9 1.4zm7.5-2.7h-.8v1.2h-1v-1.2h-1v1.2h-1v-1.2'
+        'h-.7v-.9h.7v-.8h-.7v-.9h.7V9h1v1.1h1V9h1v1.1h.8v.9h-.8v.8h.8v.9zm-2.8-.9h1v-.8h-1v.8z"/></svg>'
+    )
+
     alt = (f'{config["name"]} | {config["role"]}. Public GitHub stats: '
            f'{stats["public_repos"]} repositories, {stats["owned_stars"]} stars, '
            f'{stats["followers"]} followers.')
@@ -281,8 +310,8 @@ def make_readme(config: dict, stats: dict) -> str:
         f'    <img src="{asset("profile-light.svg")}" alt="{escape(alt, quote=True)}" width="1120">',
         '  </picture>',
         '  <br><br>',
-        '  <img src="https://img.shields.io/badge/ROLE-DATA_ANALYST_%2F_DATA_SCIENTIST-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
-        '  <img src="https://img.shields.io/badge/FOCUS-SQL_%E2%80%A2_PYTHON_%E2%80%A2_R-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
+        '  <img src="https://img.shields.io/badge/ROLE-DATA_%26_BI_ANALYST-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
+        '  <img src="https://img.shields.io/badge/FOCUS-DATA_%26_BI_ANALYTICS-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
         '</div>',
         '',
         f'### `>_` whoami — {config["name"]} (`@{login}`)',
@@ -297,34 +326,28 @@ def make_readme(config: dict, stats: dict) -> str:
     lines += [
         '### `>_` tech_stack',
         '',
-        '**Data, Querying & Statistical Computing**  ',
+        '**Data, BI & Querying**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
         '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '  <img src="https://img.shields.io/badge/SQLite-0b1619?style=for-the-badge&logo=sqlite&logoColor=2ce6d0" alt="SQLite">',
         '  <img src="https://img.shields.io/badge/MySQL-0b1619?style=for-the-badge&logo=mysql&logoColor=5ce1e6" alt="MySQL">',
-        '  <img src="https://img.shields.io/badge/R-0b1619?style=for-the-badge&logo=r&logoColor=2ce6d0" alt="R">',
-        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=5ce1e6" alt="Pandas">',
-        '  <img src="https://img.shields.io/badge/NumPy-0b1619?style=for-the-badge&logo=numpy&logoColor=2ce6d0" alt="NumPy">',
-        '  <img src="https://img.shields.io/badge/Jupyter-0b1619?style=for-the-badge&logo=jupyter&logoColor=5ce1e6" alt="Jupyter">',
+        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=2ce6d0" alt="Pandas">',
+        f'  <img src="https://img.shields.io/badge/Power_BI-0b1619?style=for-the-badge&logo={powerbi_logo}" alt="Power BI">',
+        f'  <img src="https://img.shields.io/badge/Excel-0b1619?style=for-the-badge&logo={excel_logo}" alt="Excel">',
         '</p>',
         '',
-        '**Web, Visualization & Runtime**  ',
+        '**Game Development**  ',
         '<p>',
-        '  <img src="https://img.shields.io/badge/JavaScript-0b1619?style=for-the-badge&logo=javascript&logoColor=2ce6d0" alt="JavaScript">',
-        '  <img src="https://img.shields.io/badge/TypeScript-0b1619?style=for-the-badge&logo=typescript&logoColor=5ce1e6" alt="TypeScript">',
-        '  <img src="https://img.shields.io/badge/React-0b1619?style=for-the-badge&logo=react&logoColor=2ce6d0" alt="React">',
-        '  <img src="https://img.shields.io/badge/Node.js-0b1619?style=for-the-badge&logo=nodedotjs&logoColor=5ce1e6" alt="Node.js">',
-        '  <img src="https://img.shields.io/badge/Chart.js-0b1619?style=for-the-badge&logo=chartdotjs&logoColor=2ce6d0" alt="Chart.js">',
-        '  <img src="https://img.shields.io/badge/Tailwind_CSS-0b1619?style=for-the-badge&logo=tailwindcss&logoColor=5ce1e6" alt="Tailwind CSS">',
+        '  <img src="https://img.shields.io/badge/Godot_Engine-0b1619?style=for-the-badge&logo=godotengine&logoColor=2ce6d0" alt="Godot Engine">',
+        f'  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo={gdscript_logo}" alt="GDScript">',
+        f'  <img src="https://img.shields.io/badge/C%23-0b1619?style=for-the-badge&logo={csharp_logo}" alt="C#">',
         '</p>',
         '',
         '**System, Terminal & Workflow**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Linux-0b1619?style=for-the-badge&logo=linux&logoColor=2ce6d0" alt="Linux">',
         '  <img src="https://img.shields.io/badge/GNU_Bash-0b1619?style=for-the-badge&logo=gnubash&logoColor=5ce1e6" alt="GNU Bash">',
-        '  <img src="https://img.shields.io/badge/Docker-0b1619?style=for-the-badge&logo=docker&logoColor=2ce6d0" alt="Docker">',
-        '  <img src="https://img.shields.io/badge/Vim-0b1619?style=for-the-badge&logo=vim&logoColor=5ce1e6" alt="Vim">',
         '  <img src="https://img.shields.io/badge/Git-0b1619?style=for-the-badge&logo=git&logoColor=2ce6d0" alt="Git">',
         '  <img src="https://img.shields.io/badge/GitHub_Actions-0b1619?style=for-the-badge&logo=githubactions&logoColor=5ce1e6" alt="GitHub Actions">',
         '</p>',
@@ -354,7 +377,7 @@ def make_readme(config: dict, stats: dict) -> str:
             '<p>',
         ]
         if contact.get("linkedin"):
-            linkedin_svg = (
+            linkedin_logo = svg_logo(
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
                 '<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14'
                 'm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37'
@@ -362,12 +385,9 @@ def make_readme(config: dict, stats: dict) -> str:
                 'M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69'
                 'c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'
             )
-            linkedin_b64 = urllib.parse.quote(
-                base64.b64encode(linkedin_svg.encode("utf-8")).decode("ascii"), safe=""
-            )
             lines.append(
                 f'  <a href="{escape(contact["linkedin"], quote=True)}">'
-                f'<img src="https://img.shields.io/badge/LinkedIn-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,{linkedin_b64}" alt="LinkedIn">'
+                f'<img src="https://img.shields.io/badge/LinkedIn-0b1619?style=for-the-badge&logo={linkedin_logo}" alt="LinkedIn">'
                 f'</a>'
             )
         if contact.get("kaggle"):
