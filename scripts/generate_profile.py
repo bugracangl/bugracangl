@@ -233,7 +233,7 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         text(x, y, formatted, 27, "accent", True)
         text(x, y + 21, label, 10, "muted")
 
-    prompt_str = str(config.get("prompt", "$ keep building_"))
+    prompt_str = str(config.get("prompt", "$ psql -U bugracangl -d bi_"))
     if prompt_str.endswith("_"):
         fragments.append(
             f'<text x="{column_x}" y="{stats_y + 193}" font-size="15" fill="{palette["blue"]}">'
