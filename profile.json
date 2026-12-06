@@ -1,33 +1,37 @@
 {
   "username": "bugracangl",
   "name": "Buğra Can Güçlü",
-  "role": "Data Analyst / Data Scientist",
-  "focus": "Statistical & Mathematical Data Analysis",
-  "stack": "Python / SQL / R / JS / TS",
-  "now": "CS50 SQL Course / Building data projects",
-  "prompt": "$ make clean && make features && make fit_",
-  "tagline": "Grounded in data. Queries, analysis, and reproducible insights.",
+  "role": "Data & BI Analyst",
+  "focus": "Data & BI Analytics",
+  "stack": "Python / SQL / C# / GDScript",
+  "now": "CS50 SQL Course",
+  "prompt": "$ python3 clean.py && sqlite3 bi.db < kpi.sql_",
+  "tagline": "Grounded in data. Queries, KPIs, and clean reporting pipelines.",
   "utc_offset": 3,
-  "introduction": "Focused on statistical and mathematical data analysis, relational databases, and reproducible workflows. Building analytical pipelines and data-driven tools with Python, SQL, R, JavaScript, and TypeScript in a Linux-first environment.",
-  "education": "Currently studying at Istanbul Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
+  "introduction": "Focused on data analysis, business intelligence, and relational databases. Building clean reporting workflows, SQL data models, and analytical pipelines with Python and SQL—while developing a 2D pixel-art game in Godot with my friend.",
+  "education": "Currently studying Management Information Systems at Istanbul Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
   "toolbox": [
     {
-      "label": "Data & Querying",
-      "items": "SQL (SQLite, PostgreSQL, MySQL), Python (pandas, NumPy), R"
+      "label": "Data, BI & Querying",
+      "items": "SQL (PostgreSQL, SQLite, MySQL), Python (pandas), Power BI, Excel"
     },
     {
-      "label": "Analysis & Visualization",
-      "items": "Exploratory Data Analysis (EDA), Statistical Modeling, Data Cleaning, Chart.js, ggplot2, Matplotlib"
+      "label": "Game Development",
+      "items": "Godot Engine, GDScript, C#"
     },
     {
-      "label": "Workflow & Tools",
-      "items": "Git, GitHub Actions, Docker, Vim, VS Code, Jupyter Notebook, Linux Terminal"
+      "label": "System & Workflow",
+      "items": "Linux, GNU Bash, Git, GitHub Actions"
     }
   ],
   "projects": [
     {
       "name": "Harvard CS50 SQL Solutions & Final Project",
       "description": "Relational database querying, schema design, views, and optimization exercises in SQLite."
+    },
+    {
+      "name": "Dissoria (2D Pixel-Art Game)",
+      "description": "Collaborative indie game built in Godot Engine with GDScript"
     },
     {
       "name": "Automated Terminal GitHub Profile",
