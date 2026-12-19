@@ -1,7 +1,7 @@
 {
   "login": "bugracangl",
   "name": "Buğra Can Güçlü",
-  "bio": "An MIS student who is into Data & BI Analytics and  Game Dev for fun.\r\n",
+  "bio": "An MIS student who is into HR Systems & People Analytics, and game dev for fun.\r\n",
   "blog": "",
   "avatar_url": "https://avatars.githubusercontent.com/u/220281253?v=4",
   "created_at": "2025-07-11T01:12:58Z",
@@ -22,7 +22,7 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-12-19T17:12:03Z"
+      "pushed_at": "2026-12-19T17:22:42Z"
     },
     {
       "name": "cohort-funnel-sql",
@@ -34,5 +34,5 @@
       "pushed_at": "2026-11-29T23:55:51Z"
     }
   ],
-  "fetched_at": "2026-12-19T17:12:40Z"
+  "fetched_at": "2026-12-19T17:22:59Z"
 }
