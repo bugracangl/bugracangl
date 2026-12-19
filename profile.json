@@ -1,19 +1,23 @@
 {
   "username": "bugracangl",
   "name": "Buğra Can Güçlü",
-  "role": "Data & BI Analyst",
-  "focus": "Data & BI Analytics",
-  "stack": "Python / SQL / C# / GDScript",
-  "now": "CS50 SQL Course",
-  "prompt": "$ psql -U bugracangl -d bi_",
-  "tagline": "Grounded in data. Queries, KPIs, and clean reporting pipelines.",
+  "role": "Aspiring SAP SuccessFactors Consultant",
+  "focus": "Employee Central & Story Reports",
+  "stack": "SAP SF / SQL / Python / C# / GDScript",
+  "now": "CS50 SQL / SAP SF & Godot",
+  "prompt": "$ git status_",
+  "tagline": "HR tech, relational databases, and indie game dev.",
   "utc_offset": 3,
-  "introduction": "Focused on data analysis, business intelligence, and relational databases. Building clean reporting workflows, SQL data models, and analytical pipelines with Python and SQL—while developing a 2D pixel-art game in Godot with my friend.",
-  "education": "Currently studying Management Information Systems at Istanbul Nişantaşı University and working through Harvard's CS50 SQL course, focusing on relational database design, complex querying, and data modeling.",
+  "introduction": "Management Information Systems student transitioning toward SAP SuccessFactors consulting, focusing on Employee Central, Story Reports (People Analytics), and relational databases. Building a 2D pixel-art game in Godot with GDScript and C# on the side.",
+  "education": "Second-year MIS student with a minor in Psychology at Istanbul Nişantaşı University. Working through Harvard's CS50 SQL course and preparing for SAP SuccessFactors learning paths (Employee Central & Story Reports).",
   "toolbox": [
     {
-      "label": "Data, BI & Querying",
-      "items": "SQL (PostgreSQL, SQLite, MySQL), Python (pandas), Power BI, Excel"
+      "label": "SAP SuccessFactors & HRIS",
+      "items": "Employee Central, Story Reports (People Analytics), Role-Based Permissions, Excel"
+    },
+    {
+      "label": "Data & Scripting",
+      "items": "SQL (PostgreSQL, SQLite, MySQL), Python"
     },
     {
       "label": "Game Development",
@@ -26,12 +30,16 @@
   ],
   "projects": [
     {
+      "name": "SAP SuccessFactors Learning Path",
+      "description": "Studying Platform Foundations (THR80), Employee Central (THR81), Role-Based Permissions, and Story Reports via SAP Learning Hub Student Edition."
+    },
+    {
       "name": "Harvard CS50 SQL Solutions & Final Project",
       "description": "Relational database querying, schema design, views, and optimization exercises in SQLite."
     },
     {
       "name": "Dissoria (2D Pixel-Art Game)",
-      "description": "Collaborative indie game built in Godot Engine with GDScript."
+      "description": "Collaborative indie game built in Godot Engine with GDScript and C#, featuring custom inventory/UI systems and localization."
     },
     {
       "name": "Automated Terminal GitHub Profile",
