@@ -209,9 +209,9 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
     details = [
         ("Role", shorten(config["role"], 43)),
         ("Focus", shorten(config["focus"], 43)),
-        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "Python / SQL", 55)),
+        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "SAP SF / SQL / Python", 55)),
         ("Uptime", f'{stats["account_age_days"]:,} days on GitHub'),
-        ("Now", shorten(config.get("now", "Building BI & data projects"), 43)),
+        ("Now", shorten(config.get("now", "SAP SuccessFactors & Godot"), 43)),
     ]
     for index, (label, value) in enumerate(details):
         y = title_y + 63 + index * 33
@@ -233,10 +233,10 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
         text(x, y, formatted, 27, "accent", True)
         text(x, y + 21, label, 10, "muted")
 
-    prompt_str = str(config.get("prompt", "$ psql -U bugracangl -d bi_"))
+    prompt_str = str(config.get("prompt", "$ git status_"))
     if prompt_str.endswith("_"):
         fragments.append(
-            f'<text x="{column_x}" y="{stats_y + 193}" font-size="15" fill="{palette["blue"]}">'
+            f'<text x="{column_x}" y="{stats_y + 193}" font-size="15" fill="{palette["blue"]}" xml:space="preserve">'
             f'{escape(prompt_str[:-1])}<tspan class="cursor">_</tspan></text>'
         )
     else:
@@ -272,21 +272,33 @@ def make_readme(config: dict, stats: dict) -> str:
         revision = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
         return f"https://raw.githubusercontent.com/{login}/{login}/main/assets/{name}?v={revision}"
 
-    powerbi_logo = svg_logo(
+    ec_logo = svg_logo(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
+        '<rect x="8.5" y="2.5" width="7" height="5.5" rx="1.5"/>'
+        '<rect x="11.2" y="8" width="1.6" height="4.5"/>'
+        '<rect x="4.2" y="11.7" width="15.6" height="1.6"/>'
+        '<rect x="4.2" y="12.5" width="1.6" height="3.2"/>'
+        '<rect x="2" y="15.5" width="6" height="5.5" rx="1.5"/>'
+        '<rect x="11.2" y="12.5" width="1.6" height="3.2"/>'
+        '<rect x="9" y="15.5" width="6" height="5.5" rx="1.5"/>'
+        '<rect x="18.2" y="12.5" width="1.6" height="3.2"/>'
+        '<rect x="16" y="15.5" width="6" height="5.5" rx="1.5"/></svg>'
+    )
+    story_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
         '<rect x="3" y="13" width="4" height="8" rx="1"/>'
         '<rect x="10" y="8" width="4" height="13" rx="1"/>'
         '<rect x="17" y="3" width="4" height="18" rx="1"/></svg>'
     )
     excel_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
         '<path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 4v3h5V7H4z'
         'm7 0v3h9V7h-9zm-7 5v3h5v-3H4zm7 0v3h9v-3h-9zm-7 5v2h5v-2H4zm7 0v2h9v-2h-9z"/></svg>'
     )
     gdscript_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
-        '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z'
-        'm-4 15-4-4 4-4 1.4 1.4L8.8 13l2.6 2.6L10 17zm4 0-1.4-1.4 2.6-2.6-2.6-2.6L14 9l4 4-4 4z"/></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6" fill-rule="evenodd">'
+        '<path d="M11 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8v-7H6v2.5h2.5v2H3.5v-9H11V5z'
+        'M13 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6V5zm2.5 2.5v9H19a1.5 1.5 0 0 0 1.5-1.5V9A1.5 1.5 0 0 0 19 7.5h-3.5z"/></svg>'
     )
     csharp_logo = svg_logo(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
@@ -310,8 +322,8 @@ def make_readme(config: dict, stats: dict) -> str:
         f'    <img src="{asset("profile-light.svg")}" alt="{escape(alt, quote=True)}" width="1120">',
         '  </picture>',
         '  <br><br>',
-        '  <img src="https://img.shields.io/badge/ROLE-DATA_%26_BI_ANALYST-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Role">',
-        '  <img src="https://img.shields.io/badge/FOCUS-DATA_%26_BI_ANALYTICS-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
+        '  <img src="https://img.shields.io/badge/PATH-SAP_SUCCESSFACTORS-0b1619?style=for-the-badge&labelColor=112227&color=2ce6d0" alt="Path">',
+        '  <img src="https://img.shields.io/badge/FOCUS-EMPLOYEE_CENTRAL_%E2%80%A2_STORY_REPORTS-0b1619?style=for-the-badge&labelColor=112227&color=5ce1e6" alt="Focus">',
         '</div>',
         '',
         f'### `>_` whoami — {config["name"]} (`@{login}`)',
@@ -326,15 +338,20 @@ def make_readme(config: dict, stats: dict) -> str:
     lines += [
         '### `>_` tech_stack',
         '',
-        '**Data, BI & Querying**  ',
+        '**SAP SuccessFactors & HRIS**  ',
+        '<p>',
+        '  <img src="https://img.shields.io/badge/SAP_SuccessFactors-0b1619?style=for-the-badge&logo=sap&logoColor=2ce6d0" alt="SAP SuccessFactors">',
+        f'  <img src="https://img.shields.io/badge/Employee_Central-0b1619?style=for-the-badge&logo={ec_logo}" alt="Employee Central">',
+        f'  <img src="https://img.shields.io/badge/Story_Reports-0b1619?style=for-the-badge&logo={story_logo}" alt="Story Reports">',
+        f'  <img src="https://img.shields.io/badge/Excel-0b1619?style=for-the-badge&logo={excel_logo}" alt="Excel">',
+        '</p>',
+        '',
+        '**Data & Scripting**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
         '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '  <img src="https://img.shields.io/badge/SQLite-0b1619?style=for-the-badge&logo=sqlite&logoColor=2ce6d0" alt="SQLite">',
         '  <img src="https://img.shields.io/badge/MySQL-0b1619?style=for-the-badge&logo=mysql&logoColor=5ce1e6" alt="MySQL">',
-        '  <img src="https://img.shields.io/badge/Pandas-0b1619?style=for-the-badge&logo=pandas&logoColor=2ce6d0" alt="Pandas">',
-        f'  <img src="https://img.shields.io/badge/Power_BI-0b1619?style=for-the-badge&logo={powerbi_logo}" alt="Power BI">',
-        f'  <img src="https://img.shields.io/badge/Excel-0b1619?style=for-the-badge&logo={excel_logo}" alt="Excel">',
         '</p>',
         '',
         '**Game Development**  ',
