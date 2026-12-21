@@ -5,16 +5,26 @@
   "blog": "",
   "avatar_url": "https://avatars.githubusercontent.com/u/220281253?v=4",
   "created_at": "2025-07-11T01:12:58Z",
-  "account_age_days": 527,
+  "account_age_days": 528,
   "followers": 14,
   "following": 7,
-  "public_repos": 2,
+  "public_repos": 3,
   "owned_stars": 0,
   "owned_forks": 0,
   "languages": {
-    "Python": 2
+    "Python": 2,
+    "Lua": 1
   },
   "recent_projects": [
+    {
+      "name": "Station7-Lua",
+      "url": "https://github.com/bugracangl/Station7-Lua",
+      "description": "Small & Simple Lua Based Visual Novel Game.",
+      "language": "Lua",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-12-21T00:54:03Z"
+    },
     {
       "name": "bugracangl",
       "url": "https://github.com/bugracangl/bugracangl",
@@ -22,7 +32,7 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-12-20T17:47:18Z"
+      "pushed_at": "2026-12-20T17:47:37Z"
     },
     {
       "name": "cohort-funnel-sql",
@@ -34,5 +44,5 @@
       "pushed_at": "2026-11-29T23:55:51Z"
     }
   ],
-  "fetched_at": "2026-12-20T17:47:35Z"
+  "fetched_at": "2026-12-21T05:42:14Z"
 }
