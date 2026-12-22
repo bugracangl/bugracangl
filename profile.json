@@ -1,27 +1,26 @@
 {
   "username": "bugracangl",
   "name": "Buğra Can Güçlü",
-  "role": "Aspiring SAP SuccessFactors Consultant",
-  "focus": "Employee Central & Story Reports",
-  "stack": "SAP SF / SQL / Python / C# / GDScript",
-  "now": "CS50 SQL / SAP SF & Godot",
+  "role": "MIS Student | Psychology Minor",
+  "focus": "HR Systems & People Analytics",
+  "stack": "SQL / Python / Lua / GDScript / C#",
+  "now": "Learning at my own pace",
   "prompt": "$ git status_",
   "tagline": "HR tech, relational databases, and indie game dev.",
   "utc_offset": 3,
-  "introduction": "Management Information Systems student transitioning toward SAP SuccessFactors consulting, focusing on Employee Central, Story Reports (People Analytics), and relational databases. Building a 2D pixel-art game in Godot with GDScript and C# on the side.",
-  "education": "Second-year MIS student with a minor in Psychology at Istanbul Nişantaşı University. Working through Harvard's CS50 SQL course and preparing for SAP SuccessFactors learning paths (Employee Central & Story Reports).",
+  "introduction": "Second-year Management Information Systems student with a minor in Psychology at Istanbul Nişantaşı University, continuously working to improve myself and building an indie game with a friend on the side.",
   "toolbox": [
     {
       "label": "SAP SuccessFactors & HRIS",
-      "items": "Employee Central, Story Reports (People Analytics), Role-Based Permissions, Excel"
+      "items": "SAP SuccessFactors, Employee Central, Story Reports"
     },
     {
-      "label": "Data & Scripting",
-      "items": "SQL (PostgreSQL, SQLite, MySQL), Python"
+      "label": "Languages & Databases",
+      "items": "Python, Lua, PostgreSQL"
     },
     {
       "label": "Game Development",
-      "items": "Godot Engine, GDScript, C#"
+      "items": "Godot Engine, GDScript, C#, LÖVE2D, Luau, Roblox Studio"
     },
     {
       "label": "System & Workflow",
@@ -29,14 +28,6 @@
     }
   ],
   "projects": [
-    {
-      "name": "SAP SuccessFactors Learning Path",
-      "description": "Studying Platform Foundations (THR80), Employee Central (THR81), Role-Based Permissions, and Story Reports via SAP Learning Hub Student Edition."
-    },
-    {
-      "name": "Harvard CS50 SQL Solutions & Final Project",
-      "description": "Relational database querying, schema design, views, and optimization exercises in SQLite."
-    },
     {
       "name": "Dissoria (2D Pixel-Art Game)",
       "description": "Collaborative indie game built in Godot Engine with GDScript and C#, featuring custom inventory/UI systems and localization."
@@ -49,7 +40,6 @@
   ],
   "contact": {
     "linkedin": "https://www.linkedin.com/in/bu%C4%9Fra-can-g%C3%BC%C3%A7l%C3%BC/",
-    "kaggle": "https://www.kaggle.com/buracangl",
     "discord": "hiperboru"
   },
   "interests": "Video games (Resident Evil, Silent Hill, Final Fantasy, Roblox, Attack on Titan 3, etc.) and learning Russian."
