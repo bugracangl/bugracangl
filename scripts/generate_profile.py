@@ -329,7 +329,7 @@ def make_readme(config: dict, stats: dict) -> str:
     lines += [
         '### `>_` tech_stack',
         '',
-        '**SAP SuccessFactors & HRIS**  ',
+        '**SAP**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/SAP_SuccessFactors-0b1619?style=for-the-badge&logo=sap&logoColor=2ce6d0" alt="SAP SuccessFactors">',
         '</p>',
