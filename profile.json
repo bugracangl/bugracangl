@@ -20,7 +20,7 @@
     },
     {
       "label": "Game Development",
-      "items": "Godot Engine, GDScript, C#, LÖVE2D, Luau, Roblox Studio"
+      "items": "Godot Engine, GDScript, LÖVE2D, Lua"
     },
     {
       "label": "System & Workflow",
@@ -30,7 +30,7 @@
   "projects": [
     {
       "name": "Dissoria (2D Pixel-Art Game)",
-      "description": "Collaborative indie game built in Godot Engine with GDScript and C#, featuring custom inventory/UI systems and localization."
+      "description": "Collaborative indie game built in Godot Engine with GDScript, featuring custom inventory/UI systems and localization."
     },
     {
       "name": "Automated Terminal GitHub Profile",
