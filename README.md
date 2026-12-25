@@ -24,18 +24,15 @@ Second-year Management Information Systems student with a minor in Psychology at
 **Languages & Databases**  
 <p>
   <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">
-  <img src="https://img.shields.io/badge/Lua-0b1619?style=for-the-badge&logo=lua&logoColor=5ce1e6" alt="Lua">
-  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=2ce6d0" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">
 </p>
 
 **Game Development**  
 <p>
   <img src="https://img.shields.io/badge/Godot_Engine-0b1619?style=for-the-badge&logo=godotengine&logoColor=2ce6d0" alt="Godot Engine">
-  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzVjZTFlNiIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMTEgNUgzYTIgMiAwIDAgMC0yIDJ2MTBhMiAyIDAgMCAwIDIgMmg4di03SDZ2Mi41aDIuNXYySDMuNXYtOUgxMVY1ek0xMyA1aDZhNCA0IDAgMCAxIDQgNHY2YTQgNCAwIDAgMS00IDRoLTZWNXptMi41IDIuNXY5SDE5YTEuNSAxLjUgMCAwIDAgMS41LTEuNVY5QTEuNSAxLjUgMCAwIDAgMTkgNy41aC0zLjV6Ii8%2BPC9zdmc%2B" alt="GDScript">
-  <img src="https://img.shields.io/badge/C%23-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzJjZTZkMCI%2BPHBhdGggZD0iTTEyIDIgMyA3djEwbDkgNSA5LTVWN2wtOS01em0tMS41IDEzLjVjLTIuMiAwLTMuOC0xLjUtMy44LTMuNXMxLjYtMy41IDMuOC0zLjVjMS4zIDAgMi4zLjUgMi45IDEuNGwtMS41IDFjLS4zLS40LS44LS43LTEuNC0uNy0xLjIgMC0yIC44LTIgMS44cy44IDEuOCAyIDEuOGMuNiAwIDEuMS0uMyAxLjQtLjdsMS41IDFjLS42LjktMS42IDEuNC0yLjkgMS40em03LjUtMi43aC0uOHYxLjJoLTF2LTEuMmgtMXYxLjJoLTF2LTEuMmgtLjd2LS45aC43di0uOGgtLjd2LS45aC43VjloMXYxLjFoMVY5aDF2MS4xaC44di45aC0uOHYuOGguOHYuOXptLTIuOC0uOWgxdi0uOGgtMXYuOHoiLz48L3N2Zz4%3D" alt="C#">
-  <img src="https://img.shields.io/badge/L%C3%96VE2D-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzVjZTFlNiI%2BPHBhdGggZD0iTTEyIDIxLjM1bC0xLjQ1LTEuMzJDNS40IDE1LjM2IDIgMTIuMjggMiA4LjUgMiA1LjQyIDQuNDIgMyA3LjUgM2MxLjc0IDAgMy40MS44MSA0LjUgMi4wOUMxMy4wOSAzLjgxIDE0Ljc2IDMgMTYuNSAzIDE5LjU4IDMgMjIgNS40MiAyMiA4LjVjMCAzLjc4LTMuNCA2Ljg2LTguNTUgMTEuNTRMMTIgMjEuMzV6Ii8%2BPC9zdmc%2B" alt="LÖVE2D">
-  <img src="https://img.shields.io/badge/Luau-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzJjZTZkMCIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNNCA0aDE2djE2SDRWNHptOS41IDN2NC41SDE4VjdoLTQuNXoiLz48L3N2Zz4%3D" alt="Luau">
-  <img src="https://img.shields.io/badge/Roblox_Studio-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzVjZTFlNiIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNNi4xIDEuOUwyMi4xIDYuMUwxNy45IDIyLjFMMS45IDE3LjlMNi4xIDEuOXpNMTAuMSA4LjhMOC44IDEzLjlMMTMuOSAxNS4yTDE1LjIgMTAuMUwxMC4xIDguOHoiLz48L3N2Zz4%3D" alt="Roblox Studio">
+  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzVjZTFlNiIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMTAuNSAwaDNsMS4xIDMuMSAxLjUuNyAzLjQtMS40IDIgMi0xLjQgMy4zLjYgMS41TDI0IDEwLjV2M2wtMi41IDF2NS4zYTEuOCAxLjggMCAwIDEtMS44IDEuOGgtNS4ybC0xIDIuNGgtM2wtMS4yLTMuMS0xLjQtLjgtMy40IDEuNC0yLTIgMS4zLTMuMy0uNS0xLjRMMCAxMy41di0zbDIuNC0xVjQuMkExLjggMS44IDAgMCAxIDQuMiAyLjRoNS4zek0xMC4yIDQuNWE1LjUgNS41IDAgMSAwIDUuMzMgNi44NWEzIDMgMCAwIDEtMS43MyA1LjQ1SDExLjR2Mi41aDIuNGE1LjUgNS41IDAgMCAwIDAtMTFoLTIuNHYyLjVoMS42OWEzIDMgMCAxIDEtMi44OS0zLjh6Ii8%2BPC9zdmc%2B" alt="GDScript">
+  <img src="https://img.shields.io/badge/L%C3%96VE2D-0b1619?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzJjZTZkMCI%2BPHBhdGggZD0iTTEyIDIxLjM1bC0xLjQ1LTEuMzJDNS40IDE1LjM2IDIgMTIuMjggMiA4LjUgMiA1LjQyIDQuNDIgMyA3LjUgM2MxLjc0IDAgMy40MS44MSA0LjUgMi4wOUMxMy4wOSAzLjgxIDE0Ljc2IDMgMTYuNSAzIDE5LjU4IDMgMjIgNS40MiAyMiA4LjVjMCAzLjc4LTMuNCA2Ljg2LTguNTUgMTEuNTRMMTIgMjEuMzV6Ii8%2BPC9zdmc%2B" alt="LÖVE2D">
+  <img src="https://img.shields.io/badge/Lua-0b1619?style=for-the-badge&logo=lua&logoColor=5ce1e6" alt="Lua">
 </p>
 
 **System, Terminal & Workflow**  
