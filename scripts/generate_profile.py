@@ -209,7 +209,7 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
     details = [
         ("Role", shorten(config["role"], 43)),
         ("Focus", shorten(config["focus"], 43)),
-        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "SQL / Python / Lua / GDScript / C#", 55)),
+        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "SQL / Python / Lua / GDScript", 55)),
         ("Uptime", f'{stats["account_age_days"]:,} days on GitHub'),
         ("Now", shorten(config.get("now", "Taking it easy, building stuff"), 43)),
     ]
@@ -273,30 +273,17 @@ def make_readme(config: dict, stats: dict) -> str:
 
     gdscript_logo = svg_logo(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6" fill-rule="evenodd">'
-        '<path d="M11 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8v-7H6v2.5h2.5v2H3.5v-9H11V5z'
-        'M13 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6V5zm2.5 2.5v9H19a1.5 1.5 0 0 0 1.5-1.5V9A1.5 1.5 0 0 0 19 7.5h-3.5z"/></svg>'
-    )
-    csharp_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
-        '<path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm-1.5 13.5c-2.2 0-3.8-1.5-3.8-3.5s1.6-3.5 3.8-3.5'
-        'c1.3 0 2.3.5 2.9 1.4l-1.5 1c-.3-.4-.8-.7-1.4-.7-1.2 0-2 .8-2 1.8s.8 1.8 2 1.8'
-        'c.6 0 1.1-.3 1.4-.7l1.5 1c-.6.9-1.6 1.4-2.9 1.4zm7.5-2.7h-.8v1.2h-1v-1.2h-1v1.2h-1v-1.2'
-        'h-.7v-.9h.7v-.8h-.7v-.9h.7V9h1v1.1h1V9h1v1.1h.8v.9h-.8v.8h.8v.9zm-2.8-.9h1v-.8h-1v.8z"/></svg>'
+        '<path d="M10.5 0h3l1.1 3.1 1.5.7 3.4-1.4 2 2-1.4 3.3.6 1.5L24 10.5v3l-2.5 1v5.3'
+        'a1.8 1.8 0 0 1-1.8 1.8h-5.2l-1 2.4h-3l-1.2-3.1-1.4-.8-3.4 1.4-2-2 1.3-3.3'
+        '-.5-1.4L0 13.5v-3l2.4-1V4.2A1.8 1.8 0 0 1 4.2 2.4h5.3z'
+        'M10.2 4.5a5.5 5.5 0 1 0 5.33 6.85a3 3 0 0 1-1.73 5.45H11.4v2.5h2.4'
+        'a5.5 5.5 0 0 0 0-11h-2.4v2.5h1.69a3 3 0 1 1-2.89-3.8z"/></svg>'
     )
     love2d_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6">'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
         '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3'
         'c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5'
         'c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
-    )
-    luau_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0" fill-rule="evenodd">'
-        '<path d="M4 4h16v16H4V4zm9.5 3v4.5H18V7h-4.5z"/></svg>'
-    )
-    roblox_studio_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6" fill-rule="evenodd">'
-        '<path d="M6.1 1.9L22.1 6.1L17.9 22.1L1.9 17.9L6.1 1.9z'
-        'M10.1 8.8L8.8 13.9L13.9 15.2L15.2 10.1L10.1 8.8z"/></svg>'
     )
 
     alt = (f'{config["name"]} | {config["role"]}. Public GitHub stats: '
@@ -335,18 +322,15 @@ def make_readme(config: dict, stats: dict) -> str:
         '**Languages & Databases**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
-        '  <img src="https://img.shields.io/badge/Lua-0b1619?style=for-the-badge&logo=lua&logoColor=5ce1e6" alt="Lua">',
-        '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=2ce6d0" alt="PostgreSQL">',
+        '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '</p>',
         '',
         '**Game Development**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Godot_Engine-0b1619?style=for-the-badge&logo=godotengine&logoColor=2ce6d0" alt="Godot Engine">',
         f'  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo={gdscript_logo}" alt="GDScript">',
-        f'  <img src="https://img.shields.io/badge/C%23-0b1619?style=for-the-badge&logo={csharp_logo}" alt="C#">',
         f'  <img src="https://img.shields.io/badge/L%C3%96VE2D-0b1619?style=for-the-badge&logo={love2d_logo}" alt="LÖVE2D">',
-        f'  <img src="https://img.shields.io/badge/Luau-0b1619?style=for-the-badge&logo={luau_logo}" alt="Luau">',
-        f'  <img src="https://img.shields.io/badge/Roblox_Studio-0b1619?style=for-the-badge&logo={roblox_studio_logo}" alt="Roblox Studio">',
+        '  <img src="https://img.shields.io/badge/Lua-0b1619?style=for-the-badge&logo=lua&logoColor=5ce1e6" alt="Lua">',
         '</p>',
         '',
         '**System, Terminal & Workflow**  ',
