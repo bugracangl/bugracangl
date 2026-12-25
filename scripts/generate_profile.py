@@ -328,7 +328,7 @@ def make_readme(config: dict, stats: dict) -> str:
         '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
         '</p>',
         '',
-        '**Game Development**  ',
+        '**Game Development & Scripting**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Godot_Engine-0b1619?style=for-the-badge&logo=godotengine&logoColor=2ce6d0" alt="Godot Engine">',
         f'  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo={gdscript_logo}" alt="GDScript">',
