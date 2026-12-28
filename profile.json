@@ -3,7 +3,7 @@
   "name": "Buğra Can Güçlü",
   "role": "MIS Student | Psychology Minor",
   "focus": "HR Systems & People Analytics",
-  "stack": "SQL / Python / Lua / GDScript",
+  "stack": "SQL / Python / TypeScript / GDScript / Luau",
   "now": "Learning at my own pace",
   "prompt": "$ git status_",
   "tagline": "HR tech, relational databases, and indie game dev.",
@@ -16,14 +16,14 @@
     },
     {
       "label": "Languages & Databases",
-      "items": "Python, Lua, PostgreSQL"
+      "items": "Python, TypeScript, PostgreSQL"
     },
     {
-      "label": "Game Development & Scripting",
-      "items": "Godot Engine, GDScript, LÖVE2D, Lua"
+      "label": "Game Development",
+      "items": "Godot Engine, GDScript, Roblox Studio, Luau"
     },
     {
-      "label": "System & Workflow",
+      "label": "System, Terminal & Workflow",
       "items": "Linux, GNU Bash, Git, GitHub Actions"
     }
   ],
