@@ -209,7 +209,7 @@ def render(config: dict, stats: dict, portrait: dict, mode: str, mobile: bool = 
     details = [
         ("Role", shorten(config["role"], 43)),
         ("Focus", shorten(config["focus"], 43)),
-        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "SQL / Python / Lua / GDScript", 55)),
+        ("Stack", shorten(config.get("stack") or " / ".join(languages) or "SQL / Python / TypeScript / GDScript / Luau", 55)),
         ("Uptime", f'{stats["account_age_days"]:,} days on GitHub'),
         ("Now", shorten(config.get("now", "Taking it easy, building stuff"), 43)),
     ]
@@ -279,14 +279,21 @@ def make_readme(config: dict, stats: dict) -> str:
         'M10.2 4.5a5.5 5.5 0 1 0 5.33 6.85a3 3 0 0 1-1.73 5.45H11.4v2.5h2.4'
         'a5.5 5.5 0 0 0 0-11h-2.4v2.5h1.69a3 3 0 1 1-2.89-3.8z"/></svg>'
     )
-    love2d_logo = svg_logo(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
-        '<path fill="#2ce6d0" d="M20.49 3.51A12 12 0 1 0 4.94 21.7Z"/>'
-        '<path fill="#1a8f96" d="M20.49 3.51A12 12 0 0 1 4.94 21.7Z"/>'
-        '<path fill="#0b1619" d="M12 18.5C8.5 16.3 5.6 14 5.6 11.1'
-        'c0-2.3 1.7-4.05 3.85-4.05 1.15 0 2.05.55 2.55 1.35'
-        '.5-.8 1.4-1.35 2.55-1.35 2.15 0 3.85 1.75 3.85 4.05'
-        ' 0 2.9-2.9 5.2-6.4 7.4z"/></svg>'
+    roblox_studio_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2ce6d0">'
+        '<path transform="rotate(15 12 12)" d="M2.2 2.2h19.6v7H9.2v3.3h-7zm19.6 19.6H2.2v-7h12.6v-3.3h7z"/></svg>'
+    )
+    luau_logo = svg_logo(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5ce1e6" fill-rule="evenodd">'
+        '<path transform="rotate(15 12 12)" d="M2.2 2.2h19.6v19.6H2.2zM15.4 4.6h3.95v3.95H15.4z'
+        'M4.65 14.1h.68v4.58h2.5v.65H4.65z'
+        'M8.32 15.42h.68v2.35c0 .65.35 1.02.98 1.02.68 0 1.05-.42 1.05-1.12v-2.25h.68v3.93h-.64v-.6'
+        'c-.28.44-.74.68-1.3.68-.9 0-1.45-.55-1.45-1.56z'
+        'M15.45 19.35h-.64v-.55c-.3.4-.78.63-1.36.63-.78 0-1.3-.47-1.3-1.15 0-.74.56-1.16 1.56-1.26l1.08-.1v-.22'
+        'c0-.54-.34-.82-.95-.82-.52 0-.88.22-1.02.66l-.6-.18c.2-.7.82-1.08 1.65-1.08 1.04 0 1.58.52 1.58 1.48z'
+        'M14.79 17.42l-.96.1c-.62.06-.98.28-.98.72 0 .38.3.62.78.62.66 0 1.16-.44 1.16-1.08z'
+        'M16.33 15.42h.68v2.35c0 .65.35 1.02.98 1.02.68 0 1.05-.42 1.05-1.12v-2.25h.68v3.93h-.64v-.6'
+        'c-.28.44-.74.68-1.3.68-.9 0-1.45-.55-1.45-1.56z"/></svg>'
     )
 
     alt = (f'{config["name"]} | {config["role"]}. Public GitHub stats: '
@@ -325,15 +332,16 @@ def make_readme(config: dict, stats: dict) -> str:
         '**Languages & Databases**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Python-0b1619?style=for-the-badge&logo=python&logoColor=2ce6d0" alt="Python">',
-        '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=5ce1e6" alt="PostgreSQL">',
+        '  <img src="https://img.shields.io/badge/TypeScript-0b1619?style=for-the-badge&logo=typescript&logoColor=5ce1e6" alt="TypeScript">',
+        '  <img src="https://img.shields.io/badge/PostgreSQL-0b1619?style=for-the-badge&logo=postgresql&logoColor=2ce6d0" alt="PostgreSQL">',
         '</p>',
         '',
-        '**Game Development & Scripting**  ',
+        '**Game Development**  ',
         '<p>',
         '  <img src="https://img.shields.io/badge/Godot_Engine-0b1619?style=for-the-badge&logo=godotengine&logoColor=2ce6d0" alt="Godot Engine">',
         f'  <img src="https://img.shields.io/badge/GDScript-0b1619?style=for-the-badge&logo={gdscript_logo}" alt="GDScript">',
-        f'  <img src="https://img.shields.io/badge/L%C3%96VE2D-0b1619?style=for-the-badge&logo={love2d_logo}" alt="LÖVE2D">',
-        '  <img src="https://img.shields.io/badge/Lua-0b1619?style=for-the-badge&logo=lua&logoColor=5ce1e6" alt="Lua">',
+        f'  <img src="https://img.shields.io/badge/Roblox_Studio-0b1619?style=for-the-badge&logo={roblox_studio_logo}" alt="Roblox Studio">',
+        f'  <img src="https://img.shields.io/badge/Luau-0b1619?style=for-the-badge&logo={luau_logo}" alt="Luau">',
         '</p>',
         '',
         '**System, Terminal & Workflow**  ',
